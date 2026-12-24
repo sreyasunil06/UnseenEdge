@@ -27,3 +27,11 @@ def test_hiddencross_persistence_and_alert():
     res = engine.evaluate(frame, mode="hiddencross")
     assert res["alert"] is True
     assert len(res["emergence_zone"]) == 4
+
+def test_failsafe_unavailable():
+    engine = RiskEngine()
+    frame = {"frame_id": 1, "speed_mps": None, "detections": [], "quality_ok": False}
+    res = engine.evaluate(frame, mode="hiddencross")
+    assert res["alert"] is False
+    assert res["quality_state"] == "unavailable"
+    assert res["reason"] == "risk estimate unavailable"
