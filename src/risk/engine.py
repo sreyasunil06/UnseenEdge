@@ -90,4 +90,60 @@ class RiskEngine:
                 "quality_state": "ok",
             }
 
+        # Full HiddenCross AI heuristic risk score R
+        if not occluders:
+            self._high_risk_streak = 0
+            return {
+                "frame_id": frame_id,
+                "mode": mode,
+                "risk_score": 0.0,
+                "d_stop_m": round(d_stop, 2),
+                "emergence_zone": [],
+                "alert": False,
+                "reason": "Clear sightline",
+                "quality_state": "ok",
+            }
+
+        # Pick the most prominent (largest area) occluder
+        primary = max(
+            occluders,
+            key=lambda d: (d["bbox"][2] - d["bbox"][0]) * (d["bbox"][3] - d["bbox"][1]),
+        )
+        zone = self._emergence_zone(primary["bbox"])
+
+        # Normalized heuristic features
+        box_h = primary["bbox"][3] - primary["bbox"][1]
+        zone_proximity = min(1.0, box_h / 250.0)
+        crossing_context = 1.0 if len(persons) > 0 else 0.6
+        stop_risk = min(1.0, d_stop / 30.0)
+
+        risk_score = (
+            self.w_zone * zone_proximity
+            + self.w_context * crossing_context
+            + self.w_stop * stop_risk
+        )
+
+        # Persistence filter to cut flickering alerts
+        if risk_score >= self.risk_threshold:
+            self._high_risk_streak += 1
+        else:
+            self._high_risk_streak = 0
+
+        alert = self._high_risk_streak >= self.persistence_frames
+        reason = (
+            f"Possible emergence near {primary['cls']} edge (d_stop≈{d_stop:.1f}m)"
+            if alert
+            else "Monitoring occlusion zone"
+        )
+
+        return {
+            "frame_id": frame_id,
+            "mode": mode,
+            "risk_score": round(risk_score, 3),
+            "d_stop_m": round(d_stop, 2),
+            "emergence_zone": zone,
+            "alert": alert,
+            "reason": reason,
+            "quality_state": "ok",
+        }
 
