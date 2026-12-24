@@ -1,0 +1,13 @@
+event_id,scenario_id,clip_path,occluder_type,ground_truth,speed_mps,visibility_onset_s,conflict_time_s,split
+E01,S01,demo/clips/pos_bus_01.mp4,bus,1,8.33,4.2,5.1,test
+E02,S02,demo/clips/pos_bus_02.mp4,bus,1,8.33,3.8,4.9,test
+E03,S03,demo/clips/pos_auto_01.mp4,auto-rickshaw,1,6.94,3.0,3.9,test
+E04,S04,demo/clips/pos_auto_02.mp4,auto-rickshaw,1,6.94,2.5,3.5,test
+E05,S05,demo/clips/pos_car_01.mp4,car,1,8.33,4.0,4.8,test
+E06,S06,demo/clips/pos_truck_01.mp4,truck,1,8.33,3.2,4.3,test
+E07,S07,demo/clips/neg_bus_01.mp4,bus,0,8.33,,,test
+E08,S08,demo/clips/neg_bus_02.mp4,bus,0,8.33,,,test
+E09,S09,demo/clips/neg_auto_01.mp4,auto-rickshaw,0,6.94,,,test
+E10,S10,demo/clips/neg_car_01.mp4,car,0,8.33,,,test
+E11,S11,demo/clips/neg_truck_01.mp4,truck,0,8.33,,,test
+E12,S12,demo/clips/fault_rain_01.mp4,unknown,0,5.56,,,test
