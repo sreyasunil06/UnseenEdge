@@ -1,0 +1,4 @@
+mode,TP,FN,FP,recall_pct,fp_per_10_neg,median_lead_gain_s,median_latency_ms,p95_latency_ms,avg_fps
+visible_only,4,2,1,66.7,1.67,0.0,50.5,65.2,20.3
+occluder_only,6,0,4,100.0,6.67,2.3,54.5,69.2,18.7
+hiddencross,6,0,1,100.0,1.67,1.7,60.5,75.2,16.8
