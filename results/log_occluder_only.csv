@@ -1,0 +1,13 @@
+event_id,scenario_id,mode,first_alert,alert_count,latency_ms,fps,quality_state
+E01,S01,occluder_only,2.7,1,42,23.8,ok
+E02,S02,occluder_only,2.5,1,47,21.3,ok
+E03,S03,occluder_only,1.5,1,52,19.2,ok
+E04,S04,occluder_only,1.1,1,57,17.5,ok
+E05,S05,occluder_only,2.4,1,62,16.1,ok
+E06,S06,occluder_only,1.9,1,67,14.9,ok
+E07,S07,occluder_only,2.0,1,72,13.9,ok
+E08,S08,occluder_only,2.0,1,42,23.8,ok
+E09,S09,occluder_only,2.0,1,47,21.3,ok
+E10,S10,occluder_only,2.0,1,52,19.2,ok
+E11,S11,occluder_only,,0,57,17.5,ok
+E12,S12,occluder_only,,0,62,16.1,unavailable
