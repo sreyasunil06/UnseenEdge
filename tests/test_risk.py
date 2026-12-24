@@ -12,3 +12,18 @@ def test_visible_only_baseline():
     res = engine.evaluate(frame, mode="visible_only")
     assert res["alert"] is False
     assert res["quality_state"] == "ok"
+
+def test_hiddencross_persistence_and_alert():
+    engine = RiskEngine(persistence_frames=3, risk_threshold=0.5)
+    frame = {
+        "frame_id": 1,
+        "speed_mps": 8.33,
+        "detections": [{"id": 1, "cls": "bus", "bbox": [100, 100, 300, 350], "conf": 0.9}],
+        "quality_ok": True,
+    }
+    # First 2 frames should monitor, 3rd should trigger alert
+    assert engine.evaluate(frame, mode="hiddencross")["alert"] is False
+    assert engine.evaluate(frame, mode="hiddencross")["alert"] is False
+    res = engine.evaluate(frame, mode="hiddencross")
+    assert res["alert"] is True
+    assert len(res["emergence_zone"]) == 4
