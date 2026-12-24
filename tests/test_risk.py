@@ -1,0 +1,14 @@
+rom src.risk.engine import RiskEngine
+
+
+def test_visible_only_baseline():
+    engine = RiskEngine()
+    frame = {
+        "frame_id": 1,
+        "speed_mps": 8.33,
+        "detections": [{"id": 1, "cls": "bus", "bbox": [100, 100, 260, 280], "conf": 0.9}],
+        "quality_ok": True,
+    }
+    res = engine.evaluate(frame, mode="visible_only")
+    assert res["alert"] is False
+    assert res["quality_state"] == "ok"
