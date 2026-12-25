@@ -1,5 +1,4 @@
 event_id,scenario_id,clip_path,occluder_type,ground_truth,speed_mps,visibility_onset_s,conflict_time_s,split
-E01,S01,demo/clips/pos_bus_01.mp4,bus,1,8.33,4.2,5.1,test
 E02,S02,demo/clips/pos_bus_02.mp4,bus,1,8.33,3.8,4.9,test
 E03,S03,demo/clips/pos_auto_01.mp4,auto-rickshaw,1,6.94,3.0,3.9,test
 E04,S04,demo/clips/pos_auto_02.mp4,auto-rickshaw,1,6.94,2.5,3.5,test
